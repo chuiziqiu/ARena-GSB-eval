@@ -15,14 +15,6 @@ type Student struct {
 	CreatedAt     string `json:"created_at"`
 }
 
-type StudentRating struct {
-	KPID              int     `json:"kp_id"`
-	KPName            string  `json:"kp_name"`
-	Mu                float64 `json:"mu"`
-	Sigma             float64 `json:"sigma"`
-	QuestionsAnswered int     `json:"questions_answered"`
-}
-
 func GetStudentByNumber(studentNumber string) (*Student, error) {
 	var s Student
 	err := database.DB.QueryRow(

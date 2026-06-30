@@ -38,19 +38,6 @@ CREATE TABLE IF NOT EXISTS students (
     created_at      TEXT    DEFAULT (datetime('now'))
 );
 
-CREATE TABLE IF NOT EXISTS student_kp_ratings (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    student_id  INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
-    kp_id       INTEGER NOT NULL REFERENCES knowledge_points(id) ON DELETE CASCADE,
-    mu          REAL    NOT NULL DEFAULT 100.0,
-    sigma       REAL    NOT NULL DEFAULT 33.0,
-    updated_at  TEXT    DEFAULT (datetime('now')),
-    UNIQUE(student_id, kp_id)
-);
-CREATE INDEX IF NOT EXISTS idx_skr_student ON student_kp_ratings(student_id);
-CREATE INDEX IF NOT EXISTS idx_skr_kp ON student_kp_ratings(kp_id);
-CREATE INDEX IF NOT EXISTS idx_skr_mu ON student_kp_ratings(kp_id, mu);
-
 CREATE TABLE IF NOT EXISTS exam_sessions (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     student_id      INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
@@ -73,16 +60,7 @@ CREATE TABLE IF NOT EXISTS answer_records (
 CREATE INDEX IF NOT EXISTS idx_ar_session ON answer_records(session_id);
 CREATE INDEX IF NOT EXISTS idx_ar_student_q ON answer_records(student_id, question_id);
 
-CREATE TABLE IF NOT EXISTS answer_kp_changes (
-    id               INTEGER PRIMARY KEY AUTOINCREMENT,
-    answer_record_id INTEGER NOT NULL REFERENCES answer_records(id) ON DELETE CASCADE,
-    kp_id            INTEGER NOT NULL REFERENCES knowledge_points(id) ON DELETE CASCADE,
-    mu_before        REAL    NOT NULL,
-    sigma_before     REAL    NOT NULL,
-    mu_after         REAL    NOT NULL,
-    sigma_after      REAL    NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_akc_answer ON answer_kp_changes(answer_record_id);
+
 `
 
 // Seed data for initial setup
