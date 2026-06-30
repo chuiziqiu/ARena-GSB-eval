@@ -1,0 +1,65 @@
+{{define "content"}}
+<div class="page student-page">
+    <!-- Login section (shown before login) -->
+    <section id="loginSection" class="card login-card">
+        <h2>🎓 学生登录</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginNumber">学号</label>
+                <input type="text" id="loginNumber" placeholder="请输入学号" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">密码</label>
+                <input type="password" id="loginPassword" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="btn btn-primary">登录</button>
+        </form>
+        <p class="hint">演示账号: student1 / admin123</p>
+    </section>
+
+    <!-- Dashboard section (shown after login) -->
+    <section id="dashboardSection" style="display:none;">
+        <div class="dashboard-header">
+            <h2>📊 我的知识点评分</h2>
+            <div class="dash-actions">
+                <button id="startExamBtn" class="btn btn-primary">开始答题</button>
+                <button id="logoutStudentBtn" class="btn btn-outline">退出</button>
+            </div>
+        </div>
+        <div id="ratingsContainer" class="ratings-grid"></div>
+        <div id="sessionsContainer" class="sessions-list"></div>
+    </section>
+
+    <!-- Exam section (shown during exam) -->
+    <section id="examSection" style="display:none;">
+        <div class="exam-header">
+            <h2>📝 答题中</h2>
+            <div class="exam-stats">
+                <span>已答: <strong id="examAnswered">0</strong>/<strong id="examTotal">10</strong></span>
+                <span>正确: <strong id="examCorrect">0</strong></span>
+                <button id="endExamBtn" class="btn btn-outline btn-sm">结束答题</button>
+            </div>
+        </div>
+
+        <div id="questionCard" class="card question-card">
+            <div class="question-number" id="questionNumber"></div>
+            <div class="question-content" id="questionContent"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <div id="answerFeedback" class="feedback" style="display:none;"></div>
+
+        <div id="examComplete" style="display:none;">
+            <div class="card">
+                <h3>🎉 答题完成！</h3>
+                <p id="examSummary"></p>
+                <button id="backToDashboardBtn" class="btn btn-primary">返回仪表盘</button>
+            </div>
+        </div>
+    </section>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script src="/static/js/student.js"></script>
+{{end}}

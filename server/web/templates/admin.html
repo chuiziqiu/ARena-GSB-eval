@@ -1,0 +1,91 @@
+{{define "content"}}
+<div class="page admin-page">
+    <!-- Login section -->
+    <section id="adminLoginSection" class="card login-card">
+        <h2>⚙️ 管理员登录</h2>
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="adminLoginNumber">账号</label>
+                <input type="text" id="adminLoginNumber" placeholder="请输入账号" required>
+            </div>
+            <div class="form-group">
+                <label for="adminLoginPassword">密码</label>
+                <input type="password" id="adminLoginPassword" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="btn btn-primary">登录</button>
+        </form>
+        <p class="hint">演示账号: admin / admin123</p>
+    </section>
+
+    <!-- Admin panel (shown after login) -->
+    <section id="adminPanelSection" style="display:none;">
+        <div class="dashboard-header">
+            <h2>⚙️ 管理后台</h2>
+            <button id="logoutAdminBtn" class="btn btn-outline">退出</button>
+        </div>
+
+        <div class="tab-bar">
+            <button class="tab active" data-panel="kps">知识点管理</button>
+            <button class="tab" data-panel="questions">题目管理</button>
+            <button class="tab" data-panel="students">学生管理</button>
+        </div>
+
+        <!-- Knowledge Points Panel -->
+        <div id="panelKPs" class="view-panel">
+            <div class="panel-header">
+                <h3>知识点列表</h3>
+                <button id="addKPBtn" class="btn btn-primary btn-sm">+ 新增知识点</button>
+            </div>
+            <table class="data-table" id="kpTable">
+                <thead><tr><th>ID</th><th>名称</th><th>描述</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Questions Panel -->
+        <div id="panelQuestions" class="view-panel" style="display:none;">
+            <div class="panel-header">
+                <h3>题目列表</h3>
+                <div class="panel-actions">
+                    <select id="filterKP">
+                        <option value="">全部知识点</option>
+                    </select>
+                    <button id="addQuestionBtn" class="btn btn-primary btn-sm">+ 新增题目</button>
+                </div>
+            </div>
+            <table class="data-table" id="questionTable">
+                <thead><tr><th>ID</th><th>内容</th><th>选项</th><th>答案</th><th>知识点</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Students Panel -->
+        <div id="panelStudents" class="view-panel" style="display:none;">
+            <div class="panel-header">
+                <h3>学生列表</h3>
+                <button id="addStudentBtn" class="btn btn-primary btn-sm">+ 新增学生</button>
+            </div>
+            <table class="data-table" id="studentTable">
+                <thead><tr><th>ID</th><th>姓名</th><th>学号</th><th>角色</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Edit modals -->
+        <div id="editModal" class="modal" style="display:none;">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="editModalTitle">编辑</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div id="editModalBody" class="modal-body"></div>
+            </div>
+        </div>
+    </section>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script src="/static/js/admin.js"></script>
+{{end}}
