@@ -299,7 +299,7 @@ async function loadStudents() {
                 <td>${s.role === 'student' ? '学生' : s.role === 'teacher' ? '教师' : '管理员'}</td>
                 <td>
                     <button class="btn btn-sm btn-outline" onclick="editStudent(${s.id})">编辑</button>
-                    ${s.role === 'student' ? `<button class="btn btn-sm btn-outline" onclick="resetRatings(${s.id}, '${s.name}')">重置评分</button>` : ''}
+
                     <button class="btn btn-sm btn-danger" onclick="deleteStudent(${s.id}, '${s.name}')">删除</button>
                 </td>
             </tr>
@@ -380,16 +380,6 @@ function showStudentEditModal(s = null) {
     });
 }
 
-async function resetRatings(id, name) {
-    if (!confirm(`确定重置「${name}」的所有知识点评分吗？`)) return;
-    try {
-        await API.post('/api/admin/reset-ratings', { student_id: id });
-        alert('评分已重置');
-    } catch (err) {
-        showError('重置失败: ' + err.message);
-    }
-}
-
 function closeEditModal() {
     document.getElementById('editModal').style.display = 'none';
 }
@@ -401,4 +391,4 @@ window.editQuestion = editQuestion;
 window.deleteQuestion = deleteQuestion;
 window.editStudent = editStudent;
 window.deleteStudent = deleteStudent;
-window.resetRatings = resetRatings;
+

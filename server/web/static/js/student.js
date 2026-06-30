@@ -1,6 +1,7 @@
-// ---- Student Page Logic ----
 let currentStudent = null;
 let currentSession = null;
+let currentQuestionId = null;
+let examTotalQuestions = 10;
 
 document.addEventListener('DOMContentLoaded', () => {
     const user = getCurrentUser();
@@ -51,35 +52,10 @@ async function showDashboard() {
         userInfo.textContent = `${currentStudent.name} (${currentStudent.student_number})`;
     }
 
-    await loadRatings();
+    const container = document.getElementById('ratingsContainer');
+    container.innerHTML = '<p style="text-align:center;color:#999;padding:20px;">点击"开始答题"进行考试</p>';
+
     await loadSessions();
-}
-
-async function loadRatings() {
-    try {
-        const data = await API.get(`/api/student/ratings?student_id=${currentStudent.id}`);
-        const container = document.getElementById('ratingsContainer');
-        container.innerHTML = data.ratings.map(r => {
-            // Normalize mu to 0-100% for the bar (mu range typically 25-175)
-            const pct = Math.max(0, Math.min(100, ((r.mu - 25) / 150) * 100));
-            let color = '#f44336';
-            if (pct > 60) color = '#4caf50';
-            else if (pct > 35) color = '#ff9800';
-
-            return `
-                <div class="rating-card">
-                    <div class="kp-name">${r.kp_name}</div>
-                    <div class="mu-value" style="color:${color}">μ = ${formatNumber(r.mu)}</div>
-                    <div class="sigma-value">σ = ${formatNumber(r.sigma)} · 已答 ${r.questions_answered} 题</div>
-                    <div class="mu-bar">
-                        <div class="mu-bar-fill" style="width:${pct}%"></div>
-                    </div>
-                </div>
-            `;
-        }).join('');
-    } catch (err) {
-        showError('加载评分失败: ' + err.message);
-    }
 }
 
 async function loadSessions() {
@@ -104,12 +80,8 @@ async function loadSessions() {
                 }).join('')}
             `;
         }
-    } catch (err) {
-        // Ignore session loading errors
-    }
+    } catch (err) {}
 }
-
-let examTotalQuestions = 10;
 
 async function startExam() {
     document.getElementById('dashboardSection').style.display = 'none';
@@ -165,7 +137,6 @@ function renderQuestion(q, questionNum) {
 }
 
 async function submitAnswer(answer) {
-    // Disable all option buttons
     document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
 
     try {
@@ -182,7 +153,6 @@ async function submitAnswer(answer) {
         document.getElementById('examCorrect').textContent = data.session_stats.correct_count;
 
         if (data.exam_complete) {
-            // Exam finished (10 questions reached)
             setTimeout(async () => {
                 await API.post('/api/student/exam/end', { session_id: currentSession.id });
                 showExamComplete();
@@ -194,7 +164,7 @@ async function submitAnswer(answer) {
                 renderQuestion(data.next_question, answered + 1);
             }, 300);
         } else {
-            setTimeout(() => showExamComplete(), 1500);
+            setTimeout(() => showExamComplete(), 300);
         }
     } catch (err) {
         showError('提交答案失败: ' + err.message);
@@ -211,17 +181,7 @@ function showFeedback(data) {
     const icon = data.correct ? '✅' : '❌';
     const text = data.correct ? '回答正确！' : `回答错误！正确答案是 ${data.correct_answer}`;
 
-    let deltas = '';
-    if (data.ratings_updated) {
-        deltas = data.ratings_updated.map(r => {
-            const diff = r.mu_after - r.mu_before;
-            const arrow = diff > 0 ? '↑' : '↓';
-            const deltaColor = diff > 0 ? '#2e7d32' : '#c62828';
-            return `<div style="color:${deltaColor}">${r.kp_name}: μ ${formatNumber(r.mu_before)} → ${formatNumber(r.mu_after)} (${arrow}${formatNumber(Math.abs(diff))})</div>`;
-        }).join('');
-    }
-
-    fb.innerHTML = `<div>${icon} ${text}</div><div class="rating-deltas">${deltas}</div>`;
+    fb.innerHTML = `<div>${icon} ${text}</div>`;
 }
 
 function showExamComplete() {

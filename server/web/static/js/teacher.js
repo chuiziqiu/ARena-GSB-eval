@@ -1,4 +1,3 @@
-// ---- Teacher Page Logic ----
 let currentTeacher = null;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,12 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('teacherLoginForm').addEventListener('submit', handleTeacherLogin);
     document.getElementById('logoutTeacherBtn').addEventListener('click', teacherLogout);
 
-    // Tab switching
     document.querySelectorAll('.tab').forEach(tab => {
         tab.addEventListener('click', () => switchView(tab.dataset.view));
     });
 
-    // Modal close
     document.querySelector('.modal-close').addEventListener('click', closeModal);
     document.querySelector('.modal-backdrop').addEventListener('click', closeModal);
 });
@@ -76,18 +73,6 @@ async function loadByStudent() {
                     <span>▼</span>
                 </div>
                 <div class="student-ratings" style="display:none;">
-                    ${s.ratings.map(r => {
-                        const pct = Math.max(0, Math.min(100, ((r.mu - 25) / 150) * 100));
-                        let color = pct > 60 ? '#4caf50' : (pct > 35 ? '#ff9800' : '#f44336');
-                        return `
-                            <div class="mini-rating">
-                                <strong>${r.kp_name}:</strong>
-                                <span style="color:${color};font-weight:700;">μ=${formatNumber(r.mu)}</span>
-                                <span style="color:#999;font-size:0.85em;">σ=${formatNumber(r.sigma)}</span>
-                                <span style="color:#aaa;font-size:0.8em;">(${r.questions_answered}题)</span>
-                            </div>
-                        `;
-                    }).join('')}
                     <button class="btn btn-sm btn-outline view-detail-btn" data-student-id="${s.student.id}" style="margin-top:8px;">
                         查看答题历史
                     </button>
@@ -95,7 +80,6 @@ async function loadByStudent() {
             </div>
         `).join('');
 
-        // Click to expand student ratings
         container.querySelectorAll('.student-header').forEach(header => {
             header.addEventListener('click', () => {
                 const ratings = header.nextElementSibling;
@@ -110,7 +94,6 @@ async function loadByStudent() {
             });
         });
 
-        // View detail buttons
         container.querySelectorAll('.view-detail-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -129,16 +112,11 @@ async function loadByKP() {
         container.innerHTML = data.knowledge_points.map(kp => `
             <div class="kp-group">
                 <div class="kp-header">📘 ${kp.knowledge_point.name}</div>
-                ${kp.students.map(s => {
-                    const pct = Math.max(0, Math.min(100, ((s.mu - 25) / 150) * 100));
-                    let color = pct > 60 ? '#4caf50' : (pct > 35 ? '#ff9800' : '#f44336');
-                    return `
-                        <div class="student-row">
-                            <span>${s.student_name} (${s.student_number})</span>
-                            <span class="mu-badge" style="background:${color};">μ = ${formatNumber(s.mu)}</span>
-                        </div>
-                    `;
-                }).join('')}
+                ${kp.students.map(s => `
+                    <div class="student-row">
+                        <span>${s.student_name} (${s.student_number})</span>
+                    </div>
+                `).join('')}
             </div>
         `).join('');
     } catch (err) {
@@ -166,11 +144,6 @@ async function showStudentDetail(studentId) {
                             <div style="padding:8px;margin:4px 0;background:${a.is_correct ? '#e8f5e9' : '#ffebee'};border-radius:6px;font-size:0.9em;">
                                 ${icon} ${a.question_content}<br>
                                 <span style="color:#999;">你的答案: ${a.selected_answer} | 正确答案: ${a.correct_answer}</span>
-                                ${a.kp_changes ? a.kp_changes.map(kc => {
-                                    const diff = kc.mu_after - kc.mu_before;
-                                    const arrow = diff > 0 ? '↑' : '↓';
-                                    return `<div style="font-size:0.85em;color:${diff>0?'#2e7d32':'#c62828'};">${kc.kp_name}: μ${arrow}${formatNumber(Math.abs(diff))}</div>`;
-                                }).join('') : ''}
                             </div>`;
                     });
                 }

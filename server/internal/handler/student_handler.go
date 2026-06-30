@@ -56,34 +56,7 @@ func HandleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"student": student,
-	})
-}
-
-func HandleStudentRatings(w http.ResponseWriter, r *http.Request) {
-	studentIDStr := r.URL.Query().Get("student_id")
-	if studentIDStr == "" {
-		writeError(w, http.StatusBadRequest, "student_id is required")
-		return
-	}
-
-	studentID, err := strconv.Atoi(studentIDStr)
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "invalid student_id")
-		return
-	}
-
-	ratings, err := service.GetStudentRatings(studentID)
-	if err != nil {
-		writeError(w, http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"student_id": studentID,
-		"ratings":    ratings,
-	})
+	writeJSON(w, http.StatusOK, map[string]interface{}{"student": student})
 }
 
 func HandleExamStart(w http.ResponseWriter, r *http.Request) {
@@ -111,7 +84,6 @@ func HandleExamAnswer(w http.ResponseWriter, r *http.Request) {
 
 	result, err := service.ProcessAnswer(req.SessionID, req.StudentID, req.QuestionID, req.Answer)
 	if err != nil {
-		// Check for "already answered" error
 		if err.Error() == "question already answered" {
 			writeError(w, http.StatusConflict, err.Error())
 			return
@@ -168,7 +140,5 @@ func HandleStudentSessions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"sessions": sessions,
-	})
+	writeJSON(w, http.StatusOK, map[string]interface{}{"sessions": sessions})
 }

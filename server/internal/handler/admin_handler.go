@@ -339,19 +339,3 @@ func HandleAdminStudent(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func HandleAdminResetRatings(w http.ResponseWriter, r *http.Request) {
-	var req struct {
-		StudentID int `json:"student_id"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "invalid request body")
-		return
-	}
-
-	if err := models.ResetStudentRatings(req.StudentID); err != nil {
-		writeError(w, http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
-}

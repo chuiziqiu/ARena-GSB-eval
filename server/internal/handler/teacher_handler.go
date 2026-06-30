@@ -16,9 +16,7 @@ func HandleTeacherStudents(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"students": students,
-	})
+	writeJSON(w, http.StatusOK, map[string]interface{}{"students": students})
 }
 
 func HandleTeacherRatingsByStudent(w http.ResponseWriter, r *http.Request) {
@@ -27,9 +25,7 @@ func HandleTeacherRatingsByStudent(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"students": views,
-	})
+	writeJSON(w, http.StatusOK, map[string]interface{}{"students": views})
 }
 
 func HandleTeacherRatingsByKP(w http.ResponseWriter, r *http.Request) {
@@ -38,13 +34,10 @@ func HandleTeacherRatingsByKP(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"knowledge_points": views,
-	})
+	writeJSON(w, http.StatusOK, map[string]interface{}{"knowledge_points": views})
 }
 
 func HandleTeacherStudentHistory(w http.ResponseWriter, r *http.Request) {
-	// Extract student ID from path: /api/teacher/student/{id}/history
 	path := strings.TrimPrefix(r.URL.Path, "/api/teacher/student/")
 	path = strings.TrimSuffix(path, "/history")
 	studentID, err := strconv.Atoi(path)
@@ -61,7 +54,6 @@ func HandleTeacherStudentHistory(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, history)
 }
 
-// HandleTeacherLogin is a convenience redirect to the unified login.
 func HandleTeacherLogin(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Username string `json:"username"`
@@ -78,7 +70,5 @@ func HandleTeacherLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"teacher": teacher,
-	})
+	writeJSON(w, http.StatusOK, map[string]interface{}{"teacher": teacher})
 }
